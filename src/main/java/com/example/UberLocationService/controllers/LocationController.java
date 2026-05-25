@@ -1,5 +1,7 @@
 package com.example.UberLocationService.controllers;
 
+import com.example.UberLocationService.dto.DriverLocationDto;
+import com.example.UberLocationService.dto.NearbyDriverRequestDto;
 import com.example.UberLocationService.dto.SaveDriverLocationDto;
 import com.example.UberLocationService.services.LocationService;
 import lombok.RequiredArgsConstructor;
@@ -9,6 +11,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/location")
@@ -23,6 +28,16 @@ public class LocationController {
             return new  ResponseEntity<>(response, HttpStatus.CREATED);
         } catch (Exception e) {
             return new  ResponseEntity<>(false, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    @PostMapping("/nearby/drivers")
+    public ResponseEntity<List<DriverLocationDto>> getNearbyDrivers(@RequestBody NearbyDriverRequestDto request) {
+        try {
+            List<DriverLocationDto> drivers = locationService.getNearbyDrivers(request);
+            return ResponseEntity.ok().body(drivers);
+        } catch (Exception e) {
+            return new ResponseEntity<>(new ArrayList<DriverLocationDto>(), HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 }
