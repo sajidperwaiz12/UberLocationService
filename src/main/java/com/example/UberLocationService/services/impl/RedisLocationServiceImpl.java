@@ -3,6 +3,7 @@ package com.example.UberLocationService.services.impl;
 import com.example.UberLocationService.dto.DriverLocationDto;
 import com.example.UberLocationService.dto.NearbyDriverRequestDto;
 import com.example.UberLocationService.dto.SaveDriverLocationDto;
+import com.example.UberLocationService.dto.UpdateDriverLocationDto;
 import com.example.UberLocationService.mapper.DriverLocationMapper;
 import com.example.UberLocationService.services.LocationService;
 import lombok.RequiredArgsConstructor;
@@ -53,6 +54,9 @@ public class RedisLocationServiceImpl implements LocationService {
                         .includeDistance()
         );
         List<DriverLocationDto> drivers = new ArrayList<>();
+        if (results == null) {
+            return drivers;
+        }
         for (GeoResult<RedisGeoCommands.GeoLocation<String>> geoResult : results) {
             Point point = geoResult.getContent().getPoint();
             DriverLocationDto driverLocation = driverLocationMapper.toDriverLocationDto(geoResult, point);
@@ -68,6 +72,22 @@ public class RedisLocationServiceImpl implements LocationService {
                         DRIVER_GEO_OPS_KEY,
                         driverId.toString()
                 );
+        return true;
+    }
+
+    @Override
+    public Boolean updateDriverLocation(UpdateDriverLocationDto request) {
+        GeoOperations<String, String> geoOps = stringRedisTemplate.opsForGeo();
+        geoOps.add(
+                DRIVER_GEO_OPS_KEY,
+                new RedisGeoCommands.GeoLocation<>(
+                        request.getDriverId(),
+                        new Point(
+                                request.getLongitude(),
+                                request.getLatitude()
+                        )
+                )
+        );
         return true;
     }
 }
