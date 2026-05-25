@@ -10,5 +10,7 @@ public interface LocationService {
     Boolean saveDriverLocation(SaveDriverLocationDto request);
 
     List<DriverLocationDto> getNearbyDrivers(NearbyDriverRequestDto request);
+
+    Boolean removeDriverLocation(Long driverId);
 }
 

@@ -7,10 +7,7 @@ import com.example.UberLocationService.services.LocationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,6 +35,16 @@ public class LocationController {
             return ResponseEntity.ok().body(drivers);
         } catch (Exception e) {
             return new ResponseEntity<>(new ArrayList<DriverLocationDto>(), HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    @DeleteMapping("/drivers/{driverId}")
+    public ResponseEntity<Boolean> removeDriverLocation(@PathVariable("driverId") Long driverId) {
+        try {
+            Boolean removed = locationService.removeDriverLocation(driverId);
+            return  ResponseEntity.ok().body(removed);
+        } catch (Exception e) {
+            return new ResponseEntity<>(false, HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 }

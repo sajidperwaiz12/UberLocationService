@@ -60,5 +60,15 @@ public class RedisLocationServiceImpl implements LocationService {
         }
         return drivers;
     }
+
+    @Override
+    public Boolean removeDriverLocation(Long driverId) {
+        stringRedisTemplate.opsForGeo()
+                .remove(
+                        DRIVER_GEO_OPS_KEY,
+                        driverId.toString()
+                );
+        return true;
+    }
 }
 
